@@ -9,518 +9,569 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  color: #172554;
-}
-
-header {
-  background: #102653;
-  color: white;
-  padding: 22px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-header h2 { margin: 0; }
-
-.container {
-  max-width: 1000px;
-  margin: auto;
-  padding: 20px;
-}
-
-.welcome {
-  text-align: center;
-  padding: 30px 10px;
-}
-
-.welcome h1 {
-  font-size: 30px;
-  color: #102653;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-}
-
-.card {
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px #ddd;
-  cursor: pointer;
-}
-
-.card:hover { background: #eaf1ff; }
-
-.card h3 { color: #2563eb; }
-
-.panel {
-  background: white;
-  padding: 22px;
-  margin: 20px 0;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px #ddd;
-}
-
-input {
-  display: block;
-  width: 100%;
-  padding: 13px;
-  margin: 12px 0;
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
-  font-size: 16px;
-}
-
-button {
-  padding: 12px 18px;
-  border: none;
-  border-radius: 7px;
-  background: #2563eb;
-  color: white;
-  font-size: 15px;
-  cursor: pointer;
-  margin: 5px 3px 5px 0;
-}
-
-button.secondary { background: #475569; }
-button.danger { background: #b91c1c; }
-
-.hidden { display: none !important; }
-
-.message {
-  padding: 12px;
-  margin: 12px 0;
-  border-radius: 7px;
-  background: #e0f2fe;
-  overflow-wrap: anywhere;
-}
-
-.university {
-  border-bottom: 1px solid #ddd;
-  padding: 12px 0;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  background: #102653;
-  color: white;
-  margin-top: 35px;
-}
-
-@media(max-width:500px) {
-  .cards { grid-template-columns: 1fr 1fr; }
-  .card { padding: 15px; }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#202938}
+header{background:#142b50;color:white;padding:20px}
+header h1{margin:0;font-size:25px}
+header p{margin:6px 0 0;color:#cbd5e1}
+main{max-width:1100px;margin:25px auto;padding:15px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 9px #00000010}
+input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd3df;border-radius:7px;font-size:15px}
+button{background:#174b87;color:white;border:0;font-weight:bold;cursor:pointer}
+button:hover{background:#103762}
+button.secondary{background:#64748b}
+button.danger{background:#b42318}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+nav button{width:auto;flex:1;min-width:120px}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.stat{background:#edf4ff;padding:18px;border-radius:10px}
+.stat strong{font-size:25px;display:block;color:#174b87}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{text-align:left;padding:11px;border-bottom:1px solid #e5e7eb;font-size:14px}
+th{background:#edf2f8}
+.table-wrap{overflow-x:auto}
+h2{margin-top:0}
+.notice{padding:12px;border-radius:7px;background:#eef4ff;margin:10px 0}
+#message{font-weight:bold;margin:10px 0}
+label{display:block;font-weight:bold;margin-top:10px}
+footer{text-align:center;padding:20px;color:#64748b}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h2>UniTest</h2>
-  <div>
-    <span id="userLabel"></span>
-    <button id="logoutBtn" class="danger hidden">Log out</button>
-  </div>
+<h1>UniTest</h1>
+<p>University CAT and Examination Management System</p>
 </header>
 
-<div class="container">
+<main>
 
-  <section class="welcome">
-    <h1>A smarter way to manage university examinations</h1>
-    <p>Create, assign, complete and manage university CATs and examinations.</p>
-  </section>
+<section id="loginSection" class="card">
+<h2>Administrator Login</h2>
+<p>Sign in using your UniTest administrator account.</p>
 
-  <section class="cards">
-    <div class="card" onclick="openPage('lecturers')">
-      <h3>Lecturers</h3>
-      <p>Create and assign CATs.</p>
-    </div>
+<form id="loginForm">
+<label>Email address</label>
+<input id="email" type="email" required placeholder="Enter your email">
 
-    <div class="card" onclick="openPage('students')">
-      <h3>Students</h3>
-      <p>Access and complete assessments.</p>
-    </div>
+<label>Password</label>
+<input id="password" type="password" required placeholder="Enter your password">
 
-    <div class="card" onclick="openPage('universities')">
-      <h3>Universities</h3>
-      <p>Manage university records.</p>
-    </div>
+<button type="submit">Sign In</button>
+</form>
+<div id="loginMessage"></div>
+</section>
 
-    <div class="card" onclick="openPage('results')">
-      <h3>Results</h3>
-      <p>Manage and view marks.</p>
-    </div>
-  </section>
+<section id="dashboard" class="hidden">
 
-  <section id="loginPage" class="panel">
-    <h2>Sign in to UniTest</h2>
-    <p>Use your registered email address and password.</p>
-
-    <form id="loginForm">
-      <input id="email" type="email"
-        placeholder="Email address" required>
-
-      <input id="password" type="password"
-        placeholder="Password" required>
-
-      <button type="submit">Sign in</button>
-    </form>
-
-    <div id="loginMessage" class="message hidden"></div>
-  </section>
-
-  <section id="dashboard" class="panel hidden">
-    <h2 id="dashboardTitle">Dashboard</h2>
-    <p id="dashboardMessage"></p>
-    <div id="dashboardContent"></div>
-    <button class="secondary" onclick="showHome()">Back to Home</button>
-  </section>
-
+<div class="card">
+<h2 id="welcome">Super Admin Dashboard</h2>
+<p>Manage universities, lecturers, students and examination records.</p>
+<button class="secondary" id="logoutBtn">Sign Out</button>
 </div>
 
-<footer>UniTest © 2026</footer>
+<nav>
+<button data-page="home">Dashboard</button>
+<button data-page="universities">Universities</button>
+<button data-page="lecturers">Lecturers</button>
+<button data-page="students">Students</button>
+<button data-page="assessments">Assessments</button>
+<button data-page="results">Results</button>
+</nav>
+
+<div id="message"></div>
+
+<section id="page-home" class="card">
+<h2>Overview</h2>
+<div class="grid">
+<div class="stat">Universities<strong id="universityCount">0</strong></div>
+<div class="stat">Lecturers<strong id="lecturerCount">0</strong></div>
+<div class="stat">Students<strong id="studentCount">0</strong></div>
+<div class="stat">Assessments<strong id="assessmentCount">0</strong></div>
+</div>
+<p class="notice">Welcome to the UniTest Super Admin area.</p>
+</section>
+
+<section id="page-universities" class="hidden">
+
+<div class="card">
+<h2>Register University</h2>
+<form id="universityForm">
+<label>University name</label>
+<input id="universityName" required placeholder="e.g. Moi University">
+
+<label>University code</label>
+<input id="universitySlug" required placeholder="e.g. moi-university">
+
+<button type="submit">Register University</button>
+</form>
+</div>
+
+<div class="card">
+<h2>Registered Universities</h2>
+<div class="table-wrap" id="universitiesTable"></div>
+</div>
+</section>
+
+<section id="page-lecturers" class="hidden">
+
+<div class="card">
+<h2>Register Lecturer Record</h2>
+<form id="lecturerForm">
+<label>Full name</label>
+<input id="lecturerName" required placeholder="Lecturer's full name">
+
+<label>Email</label>
+<input id="lecturerEmail" type="email" required placeholder="Lecturer's email">
+
+<label>University</label>
+<select id="lecturerUniversity" required></select>
+
+<button type="submit">Register Lecturer</button>
+</form>
+<p class="notice">This registers a lecturer record. It does not yet create a login account.</p>
+</div>
+
+<div class="card">
+<h2>Lecturer Records</h2>
+<div class="table-wrap" id="lecturersTable"></div>
+</div>
+</section>
+
+<section id="page-students" class="hidden">
+
+<div class="card">
+<h2>Register Student Record</h2>
+<form id="studentForm">
+<label>Full name</label>
+<input id="studentName" required placeholder="Student's full name">
+
+<label>Admission number</label>
+<input id="admissionNumber" required placeholder="Admission number">
+
+<label>Email (optional)</label>
+<input id="studentEmail" type="email" placeholder="Student's email">
+
+<label>University</label>
+<select id="studentUniversity" required></select>
+
+<button type="submit">Register Student</button>
+</form>
+<p class="notice">This registers a student record. It does not yet create a login account.</p>
+</div>
+
+<div class="card">
+<h2>Student Records</h2>
+<div class="table-wrap" id="studentsTable"></div>
+</div>
+</section>
+
+<section id="page-assessments" class="hidden">
+<div class="card">
+<h2>Assessments</h2>
+<p>View CATs and examinations registered in UniTest.</p>
+<div class="table-wrap" id="assessmentsTable"></div>
+</div>
+</section>
+
+<section id="page-results" class="hidden">
+<div class="card">
+<h2>Results Centre</h2>
+<p>View recorded examination results.</p>
+<div class="table-wrap" id="resultsTable"></div>
+<p class="notice">Result release and student result access will be configured in a later stage.</p>
+</div>
+</section>
+
+</section>
+</main>
+
+<footer>UniTest University Examination System</footer>
 
 <script>
-/* SUPABASE CONNECTION */
+const SUPABASE_URL = "https://pghnluwegxesrtkthdad.supabase.co";
 
-const SUPABASE_URL =
-"https://pghnluwegxesrtkthdad.supabase.co";
-
-/* Keep your existing publishable key here. */
-const SUPABASE_KEY =
-"sb_publishable__Y9XYkSwYRA3cy1LGPEAeQ_-X_zNvzh";
+const SUPABASE_KEY = "sb_publishable__Y9XYkSwYRA3cy1LGPEAeQ_-X_zNvzh";
 
 const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+    SUPABASE_URL,
+    SUPABASE_KEY
 );
 
 let currentUser = null;
 let currentProfile = null;
+let universities = [];
 
+const $ = id => document.getElementById(id);
 
-/* LOGIN */
+function showMessage(message, error=false) {
+    $("message").textContent = message;
+    $("message").style.color = error ? "#b42318" : "#137333";
+}
 
-document.getElementById("loginForm").addEventListener(
-  "submit", async function(event) {
+function showLoginMessage(message) {
+    $("loginMessage").textContent = message;
+}
 
-  event.preventDefault();
+function normalizeRole(role) {
+    return (role || "").toLowerCase().replace(/[_-]/g," ").trim();
+}
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+function makeTable(containerId, headings, rows) {
+    const container = $(containerId);
+    container.replaceChildren();
 
-  showMessage("loginMessage", "Signing in...");
+    if (!rows.length) {
+        container.textContent = "No records found.";
+        return;
+    }
 
-  const { data, error } =
-    await supabaseClient.auth.signInWithPassword({
-      email,
-      password
+    const table = document.createElement("table");
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+
+    headings.forEach(heading => {
+        const th = document.createElement("th");
+        th.textContent = heading;
+        headerRow.appendChild(th);
     });
 
-  if (error) {
-    showMessage("loginMessage", error.message);
-    return;
-  }
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
 
-  currentUser = data.user;
+    const tbody = document.createElement("tbody");
 
-  await loadProfile();
+    rows.forEach(row => {
+        const tr = document.createElement("tr");
+
+        row.forEach(value => {
+            const td = document.createElement("td");
+            td.textContent = value ?? "";
+            tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+    });
+
+    table.appendChild(tbody);
+    container.appendChild(table);
+}
+
+function showPage(page) {
+    document.querySelectorAll("[id^='page-']").forEach(section => {
+        section.classList.add("hidden");
+    });
+
+    $("page-" + page).classList.remove("hidden");
+
+    if (page === "universities") loadUniversities();
+    if (page === "lecturers") loadLecturers();
+    if (page === "students") loadStudents();
+    if (page === "assessments") loadAssessments();
+    if (page === "results") loadResults();
+}
+
+document.querySelectorAll("nav button").forEach(button => {
+    button.addEventListener("click", () => {
+        showPage(button.dataset.page);
+    });
 });
 
+async function login(email,password) {
+    const {data,error} = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+    });
 
-/* LOAD USER PROFILE AND ROLE */
+    if (error) throw error;
+
+    currentUser = data.user;
+    await loadProfile();
+}
 
 async function loadProfile() {
+    const {data,error} = await supabaseClient
+        .from("user_profiles")
+        .select("id,full_name,role,university_id")
+        .eq("id",currentUser.id)
+        .single();
 
-  const { data, error } = await supabaseClient
-    .from("user_profiles")
-    .select("id, full_name, role, university_id")
-    .eq("id", currentUser.id)
-    .maybeSingle();
+    if (error) throw error;
 
-  if (error || !data) {
-    await supabaseClient.auth.signOut();
-    currentUser = null;
+    currentProfile = data;
 
-    showMessage(
-      "loginMessage",
-      "Your UniTest profile could not be found. Contact the administrator."
-    );
-    return;
-  }
+    if (normalizeRole(data.role) !== "super admin") {
+        await supabaseClient.auth.signOut();
+        throw new Error("This account is not a Super Admin account.");
+    }
 
-  currentProfile = data;
+    $("loginSection").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+    $("welcome").textContent = "Welcome, " + data.full_name;
 
-  document.getElementById("userLabel").textContent =
-    data.full_name || currentUser.email;
-
-  document.getElementById("logoutBtn")
-    .classList.remove("hidden");
-
-  document.getElementById("loginPage")
-    .classList.add("hidden");
-
-  showHome();
+    showPage("home");
+    await refreshOverview();
 }
 
+$("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    showLoginMessage("Signing in...");
 
-/* ROLE CHECKING */
-
-function getRole() {
-  return (currentProfile?.role || "")
-    .toLowerCase()
-    .replace(/[_-]/g, " ")
-    .trim();
-}
-
-function isSuperAdmin() {
-  return getRole() === "super admin";
-}
-
-
-/* NAVIGATION */
-
-function showHome() {
-  document.getElementById("dashboard")
-    .classList.add("hidden");
-
-  document.querySelector(".cards")
-    .classList.remove("hidden");
-
-  document.querySelector(".welcome")
-    .classList.remove("hidden");
-}
-
-async function openPage(page) {
-
-  if (!currentUser || !currentProfile) {
-    showMessage(
-      "loginMessage",
-      "Please sign in first to access this section."
-    );
-    document.getElementById("loginPage")
-      .classList.remove("hidden");
-    return;
-  }
-
-  if (page === "universities" && !isSuperAdmin()) {
-    alert("Only the Super Admin can manage universities.");
-    return;
-  }
-
-  document.querySelector(".cards")
-    .classList.add("hidden");
-
-  document.querySelector(".welcome")
-    .classList.add("hidden");
-
-  const dashboard = document.getElementById("dashboard");
-  dashboard.classList.remove("hidden");
-
-  const title = document.getElementById("dashboardTitle");
-  const message = document.getElementById("dashboardMessage");
-  const content = document.getElementById("dashboardContent");
-
-  content.innerHTML = "";
-
-  if (page === "universities") {
-    title.textContent = "University Management";
-    message.textContent = "Super Admin control centre.";
-    await loadUniversities();
-  }
-
-  else if (page === "lecturers") {
-    title.textContent = "Lecturer Portal";
-    message.textContent =
-      "Lecturer accounts and assessment management.";
-    content.textContent =
-      "The lecturer management module will be connected next.";
-  }
-
-  else if (page === "students") {
-    title.textContent = "Student Portal";
-    message.textContent =
-      "Student accounts and examination access.";
-    content.textContent =
-      "The student management module will be connected next.";
-  }
-
-  else if (page === "results") {
-    title.textContent = "Results Centre";
-    message.textContent =
-      "Examination marks and student results.";
-    content.textContent =
-      "The results module will be connected next.";
-  }
-}
-
-
-/* UNIVERSITY MANAGEMENT */
-
-async function loadUniversities() {
-
-  const content =
-    document.getElementById("dashboardContent");
-
-  content.innerHTML = "<p>Loading universities...</p>";
-
-  const { data, error } = await supabaseClient
-    .from("universities")
-    .select("id, name, slug");
-
-  if (error) {
-    content.textContent =
-      "Could not load universities: " + error.message;
-    return;
-  }
-
-  const heading = document.createElement("h3");
-  heading.textContent = "Registered Universities";
-  content.appendChild(heading);
-
-  const list = document.createElement("div");
-  content.appendChild(list);
-
-  if (!data || data.length === 0) {
-    list.textContent = "No universities found.";
-  } else {
-    data.forEach(university => {
-      const item = document.createElement("div");
-      item.className = "university";
-
-      const name = document.createElement("strong");
-      name.textContent = university.name;
-
-      const slug = document.createElement("p");
-      slug.textContent = "Code: " + (university.slug || "Not set");
-
-      item.appendChild(name);
-      item.appendChild(slug);
-      list.appendChild(item);
-    });
-  }
-
-  if (isSuperAdmin()) {
-    const formTitle = document.createElement("h3");
-    formTitle.textContent = "Register a University";
-    content.appendChild(formTitle);
-
-    const nameInput = document.createElement("input");
-    nameInput.placeholder = "University name";
-    nameInput.id = "newUniversityName";
-
-    const slugInput = document.createElement("input");
-    slugInput.placeholder = "University short code";
-    slugInput.id = "newUniversitySlug";
-
-    const addButton = document.createElement("button");
-    addButton.textContent = "Add University";
-    addButton.onclick = addUniversity;
-
-    content.appendChild(nameInput);
-    content.appendChild(slugInput);
-    content.appendChild(addButton);
-  }
-}
-
-
-/* ADD UNIVERSITY */
-
-async function addUniversity() {
-
-  const name = document
-    .getElementById("newUniversityName")
-    .value.trim();
-
-  const slug = document
-    .getElementById("newUniversitySlug")
-    .value.trim().toLowerCase()
-    .replace(/\s+/g, "-");
-
-  if (!name || !slug) {
-    alert("Enter both university name and short code.");
-    return;
-  }
-
-  const { error } = await supabaseClient
-    .from("universities")
-    .insert([{ name, slug }]);
-
-  if (error) {
-    alert("Could not add university: " + error.message);
-    return;
-  }
-
-  alert("University registered successfully!");
-  await loadUniversities();
-}
-
-
-/* LOG OUT */
-
-document.getElementById("logoutBtn")
-  .addEventListener("click", async function() {
-
-  await supabaseClient.auth.signOut();
-
-  currentUser = null;
-  currentProfile = null;
-
-  document.getElementById("userLabel").textContent = "";
-  document.getElementById("logoutBtn")
-    .classList.add("hidden");
-
-  document.getElementById("dashboard")
-    .classList.add("hidden");
-
-  document.querySelector(".cards")
-    .classList.remove("hidden");
-
-  document.querySelector(".welcome")
-    .classList.remove("hidden");
-
-  document.getElementById("loginPage")
-    .classList.remove("hidden");
+    try {
+        await login($("email").value.trim(),$("password").value);
+        showLoginMessage("");
+    } catch(error) {
+        showLoginMessage(error.message);
+    }
 });
 
+$("logoutBtn").addEventListener("click", async () => {
+    await supabaseClient.auth.signOut();
+    currentUser = null;
+    currentProfile = null;
+    $("dashboard").classList.add("hidden");
+    $("loginSection").classList.remove("hidden");
+    showLoginMessage("You have signed out.");
+});
 
-/* MESSAGES */
+async function loadUniversities() {
+    const {data,error} = await supabaseClient
+        .from("universities")
+        .select("id,name,slug")
+        .order("name");
 
-function showMessage(id, message) {
-  const box = document.getElementById(id);
-  box.textContent = message;
-  box.classList.remove("hidden");
+    if (error) {
+        showMessage(error.message,true);
+        return;
+    }
+
+    universities = data || [];
+
+    makeTable("universitiesTable",
+        ["University","Code"],
+        universities.map(u => [u.name,u.slug])
+    );
+
+    fillUniversitySelects();
+    $("universityCount").textContent = universities.length;
 }
 
+function fillUniversitySelects() {
+    ["lecturerUniversity","studentUniversity"].forEach(id => {
+        const select = $(id);
+        const previous = select.value;
+        select.replaceChildren();
 
-/* RESTORE EXISTING LOGIN SESSION */
+        const first = document.createElement("option");
+        first.value = "";
+        first.textContent = "Select university";
+        select.appendChild(first);
 
-async function checkSession() {
+        universities.forEach(u => {
+            const option = document.createElement("option");
+            option.value = u.id;
+            option.textContent = u.name;
+            select.appendChild(option);
+        });
 
-  const { data } = await supabaseClient.auth.getSession();
+        select.value = previous;
+    });
+}
 
-  if (data.session) {
+$("universityForm").addEventListener("submit",async event => {
+    event.preventDefault();
+
+    const name = $("universityName").value.trim();
+    const slug = $("universitySlug").value.trim().toLowerCase()
+        .replace(/\s+/g,"-");
+
+    const {error} = await supabaseClient
+        .from("universities")
+        .insert({name,slug});
+
+    if (error) {
+        showMessage(error.message,true);
+        return;
+    }
+
+    $("universityForm").reset();
+    showMessage("University registered successfully.");
+    await loadUniversities();
+    await refreshOverview();
+});
+
+async function loadLecturers() {
+    const {data,error} = await supabaseClient
+        .from("lecturers")
+        .select("id,full_name,email,university_id,is_active")
+        .order("created_at",{ascending:false});
+
+    if (error) {
+        showMessage(error.message,true);
+        return;
+    }
+
+    makeTable("lecturersTable",
+        ["Name","Email","University","Status"],
+        (data || []).map(l => [
+            l.full_name,
+            l.email,
+            universities.find(u => u.id === l.university_id)?.name || "Unknown",
+            l.is_active === false ? "Inactive" : "Active"
+        ])
+    );
+
+    $("lecturerCount").textContent = (data || []).length;
+}
+
+$("lecturerForm").addEventListener("submit",async event => {
+    event.preventDefault();
+
+    const record = {
+        full_name: $("lecturerName").value.trim(),
+        email: $("lecturerEmail").value.trim(),
+        university_id: $("lecturerUniversity").value,
+        is_active: true
+    };
+
+    const {error} = await supabaseClient
+        .from("lecturers")
+        .insert(record);
+
+    if (error) {
+        showMessage(error.message,true);
+        return;
+    }
+
+    $("lecturerForm").reset();
+    showMessage("Lecturer record registered.");
+    await loadLecturers();
+    await refreshOverview();
+});
+
+async function loadStudents() {
+    const {data,error} = await supabaseClient
+        .from("students")
+        .select("id,full_name,admission_number,email,university_id")
+        .order("created_at",{ascending:false});
+
+    if (error) {
+        showMessage(error.message,true);
+        return;
+    }
+
+    makeTable("studentsTable",
+        ["Name","Admission number","Email","University"],
+        (data || []).map(s => [
+            s.full_name,
+            s.admission_number,
+            s.email || "",
+            universities.find(u => u.id === s.university_id)?.name || "Unknown"
+        ])
+    );
+
+    $("studentCount").textContent = (data || []).length;
+}
+
+$("studentForm").addEventListener("submit",async event => {
+    event.preventDefault();
+
+    const record = {
+        full_name: $("studentName").value.trim(),
+        admission_number: $("admissionNumber").value.trim(),
+        email: $("studentEmail").value.trim() || null,
+        university_id: $("studentUniversity").value
+    };
+
+    const {error} = await supabaseClient
+        .from("students")
+        .insert(record);
+
+    if (error) {
+        showMessage(error.message,true);
+        return;
+    }
+
+    $("studentForm").reset();
+    showMessage("Student record registered.");
+    await loadStudents();
+    await refreshOverview();
+});
+
+async function loadAssessments() {
+    const {data,error} = await supabaseClient
+        .from("assessments")
+        .select("title,assessment_type,total_marks,duration_minutes,start_time");
+
+    if (error) {
+        showMessage(error.message,true);
+        return;
+    }
+
+    makeTable("assessmentsTable",
+        ["Title","Type","Total marks","Duration (minutes)","Start time"],
+        (data || []).map(a => [
+            a.title,
+            a.assessment_type,
+            a.total_marks,
+            a.duration_minutes,
+            a.start_time ? new Date(a.start_time).toLocaleString() : "Not scheduled"
+        ])
+    );
+
+    $("assessmentCount").textContent = (data || []).length;
+}
+
+async function loadResults() {
+    const {data,error} = await supabaseClient
+        .from("results")
+        .select("attempt_id,total_marks,marks_obtained,grade,released,created_at")
+        .order("created_at",{ascending:false});
+
+    if (error) {
+        showMessage(error.message,true);
+        return;
+    }
+
+    makeTable("resultsTable",
+        ["Attempt ID","Total marks","Marks obtained","Grade","Released"],
+        (data || []).map(r => [
+            r.attempt_id,
+            r.total_marks,
+            r.marks_obtained,
+            r.grade || "Not graded",
+            r.released ? "Yes" : "No"
+        ])
+    );
+}
+
+async function refreshOverview() {
+    await loadUniversities();
+    await loadLecturers();
+    await loadStudents();
+    await loadAssessments();
+}
+
+async function restoreSession() {
+    const {data,error} = await supabaseClient.auth.getSession();
+
+    if (error || !data.session) return;
+
     currentUser = data.session.user;
-    await loadProfile();
-  }
+
+    try {
+        await loadProfile();
+    } catch(error) {
+        $("dashboard").classList.add("hidden");
+        $("loginSection").classList.remove("hidden");
+        showLoginMessage(error.message);
+    }
 }
 
-checkSession();
-
+restoreSession();
 </script>
+
 </body>
 </html>
