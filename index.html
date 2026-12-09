@@ -88,6 +88,19 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 console.log("UniTest initialized!");
-</script>
+async function testUniTestConnection() {
+  const { data, error } = await supabaseClient
+    .from("universities")
+    .select("id")
+    .limit(1);
+
+  if (error) {
+    console.error("Connection test:", error.message);
+  } else {
+    console.log("UniTest database connection successful!");
+  }
+}
+
+testUniTestConnection();</script>
 </body>
 </html>
