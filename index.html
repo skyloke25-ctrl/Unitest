@@ -77,6 +77,15 @@ footer {
 <p>Manage and view marks.</p>
 </div>
 </div>
+  <section id="universitiesPage" style="display:none; padding:20px;">
+  <h2>University Management</h2>
+  <p>Welcome to the UniTest Super Admin dashboard.</p>
+
+  <h3>Registered Universities</h3>
+  <div id="universityList">Loading universities...</div>
+
+  <button onclick="closeUniversities()">Back to Home</button>
+  </section>
 <footer>UniTest © 2026</footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -88,6 +97,43 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 console.log("UniTest initialized!");
+  function openUniversities() {
+  document.querySelector("main").style.display = "none";
+  document.getElementById("universitiesPage").style.display = "block";
+  loadUniversities();
+}
+
+function closeUniversities() {
+  document.getElementById("universitiesPage").style.display = "none";
+  document.querySelector("main").style.display = "block";
+}
+
+async function loadUniversities() {
+  const list = document.getElementById("universityList");
+  list.textContent = "Loading universities...";
+
+  const { data, error } = await supabaseClient
+    .from("universities")
+    .select("*");
+
+  if (error) {
+    list.textContent = "Error: " + error.message;
+    return;
+  }
+
+  list.innerHTML = "";
+
+  if (data.length === 0) {
+    list.textContent = "No universities registered yet.";
+    return;
+  }
+
+  data.forEach(university => {
+    const item = document.createElement("p");
+    item.textContent = university.name;
+    list.appendChild(item);
+  });
+  }
 async function testUniTestConnection() {
   const { data, error } = await supabaseClient
     .from("universities")
