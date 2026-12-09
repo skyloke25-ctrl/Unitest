@@ -78,5 +78,16 @@ footer {
 </div>
 </div>
 <footer>UniTest © 2026</footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://pghnluwegxesrtkthdad.supabase.co";
+const SUPABASE_KEY = "sb_publishable__Y9XYkSwYRA3cy1LGPEAeQ_-X_zNvzh";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+console.log("UniTest initialized!");
+</script>
 </body>
 </html>
