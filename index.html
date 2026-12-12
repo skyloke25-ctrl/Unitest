@@ -16,10 +16,9 @@ main{max-width:1100px;margin:25px auto;padding:15px}
 .card{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 2px 9px #00000010}
 input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd3df;border-radius:7px;font-size:15px}
 button{background:#174b87;color:white;border:0;font-weight:bold;cursor:pointer}
-button:hover{background:#103762}
-button:disabled{opacity:.55;cursor:not-allowed}
+button:disabled{opacity:.55}
 button.secondary{background:#64748b}
-button.invite{background:#137333;min-width:130px}
+button.invite{background:#137333}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 nav button{width:auto;flex:1;min-width:120px}
 .hidden{display:none!important}
@@ -32,19 +31,32 @@ th{background:#edf2f8}
 .table-wrap{overflow-x:auto}
 h2{margin-top:0}
 .notice{padding:12px;border-radius:7px;background:#eef4ff;margin:10px 0}
-#message,#loginMessage{font-weight:bold;margin:10px 0;overflow-wrap:anywhere}
+#message,#loginMessage,#inviteMessage{font-weight:bold;margin:10px 0;overflow-wrap:anywhere}
 label{display:block;font-weight:bold;margin-top:10px}
 footer{text-align:center;padding:20px;color:#64748b}
 </style>
 </head>
 <body>
-
 <header>
 <h1>UniTest</h1>
 <p>University CAT and Examination Management System</p>
 </header>
 
 <main>
+
+<section id="inviteSection" class="card hidden">
+<h2>Accept Lecturer Invitation</h2>
+<p>Welcome to UniTest. Create your password to activate your lecturer account.</p>
+<form id="inviteForm">
+<label>Create password</label>
+<input id="newPassword" type="password" minlength="8" required placeholder="At least 8 characters">
+<label>Confirm password</label>
+<input id="confirmPassword" type="password" minlength="8" required placeholder="Enter password again">
+<button type="submit" id="acceptButton">Activate Lecturer Account</button>
+</form>
+<div id="inviteMessage"></div>
+</section>
+
 <section id="loginSection" class="card">
 <h2>Administrator Login</h2>
 <p>Sign in using your UniTest administrator account.</p>
@@ -64,7 +76,6 @@ footer{text-align:center;padding:20px;color:#64748b}
 <p>Manage universities, lecturers, students and examination records.</p>
 <button class="secondary" id="logoutBtn">Sign Out</button>
 </div>
-
 <nav>
 <button data-page="home">Dashboard</button>
 <button data-page="universities">Universities</button>
@@ -73,7 +84,6 @@ footer{text-align:center;padding:20px;color:#64748b}
 <button data-page="assessments">Assessments</button>
 <button data-page="results">Results</button>
 </nav>
-
 <div id="message"></div>
 
 <section id="page-home" class="card">
@@ -92,35 +102,28 @@ footer{text-align:center;padding:20px;color:#64748b}
 <h2>Register University</h2>
 <form id="universityForm">
 <label>University name</label>
-<input id="universityName" required placeholder="e.g. Moi University">
+<input id="universityName" required>
 <label>University code</label>
-<input id="universitySlug" required placeholder="e.g. moi-university">
+<input id="universitySlug" required>
 <button type="submit">Register University</button>
 </form>
 </div>
-<div class="card">
-<h2>Registered Universities</h2>
-<div class="table-wrap" id="universitiesTable"></div>
-</div>
+<div class="card"><h2>Registered Universities</h2><div class="table-wrap" id="universitiesTable"></div></div>
 </section>
 
 <section id="page-lecturers" class="hidden">
 <div class="card">
 <h2>Register Lecturer Record</h2>
 <form id="lecturerForm">
-<label>Full name</label>
-<input id="lecturerName" required placeholder="Lecturer's full name">
-<label>Email</label>
-<input id="lecturerEmail" type="email" required placeholder="Lecturer's email">
-<label>University</label>
-<select id="lecturerUniversity" required></select>
+<label>Full name</label><input id="lecturerName" required>
+<label>Email</label><input id="lecturerEmail" type="email" required>
+<label>University</label><select id="lecturerUniversity" required></select>
 <button type="submit">Register Lecturer</button>
 </form>
-<p class="notice">Register the lecturer first. Then use the Invite button in the lecturer records to create their login account.</p>
+<p class="notice">Register a lecturer before sending an invitation.</p>
 </div>
 <div class="card">
 <h2>Lecturer Records and Invitations</h2>
-<p class="notice">An invitation is sent to the email address registered for that lecturer. Only invite lecturers whose email addresses are correct.</p>
 <div class="table-wrap" id="lecturersTable"></div>
 </div>
 </section>
@@ -129,516 +132,325 @@ footer{text-align:center;padding:20px;color:#64748b}
 <div class="card">
 <h2>Register Student Record</h2>
 <form id="studentForm">
-<label>Full name</label>
-<input id="studentName" required placeholder="Student's full name">
-<label>Admission number</label>
-<input id="admissionNumber" required placeholder="Admission number">
-<label>Email (optional)</label>
-<input id="studentEmail" type="email" placeholder="Student's email">
-<label>University</label>
-<select id="studentUniversity" required></select>
+<label>Full name</label><input id="studentName" required>
+<label>Admission number</label><input id="admissionNumber" required>
+<label>Email (optional)</label><input id="studentEmail" type="email">
+<label>University</label><select id="studentUniversity" required></select>
 <button type="submit">Register Student</button>
 </form>
-<p class="notice">This registers a student record. Student login creation will be added separately.</p>
 </div>
-<div class="card">
-<h2>Student Records</h2>
-<div class="table-wrap" id="studentsTable"></div>
-</div>
+<div class="card"><h2>Student Records</h2><div class="table-wrap" id="studentsTable"></div></div>
 </section>
 
 <section id="page-assessments" class="hidden">
-<div class="card">
-<h2>Assessments</h2>
-<p>View CATs and examinations registered in UniTest.</p>
-<div class="table-wrap" id="assessmentsTable"></div>
-</div>
+<div class="card"><h2>Assessments</h2><div class="table-wrap" id="assessmentsTable"></div></div>
 </section>
 
 <section id="page-results" class="hidden">
+<div class="card"><h2>Results Centre</h2><div class="table-wrap" id="resultsTable"></div></div>
+</section>
+</section>
+
+<section id="lecturerDashboard" class="hidden">
 <div class="card">
-<h2>Results Centre</h2>
-<p>View recorded examination results.</p>
-<div class="table-wrap" id="resultsTable"></div>
-<p class="notice">Result release and student result access will be configured in a later stage.</p>
+<h2 id="lecturerWelcome">Lecturer Dashboard</h2>
+<p>Your lecturer account is active.</p>
+<p id="lecturerEmailDisplay"></p>
+<button class="secondary" id="lecturerLogout">Sign Out</button>
+</div>
+<div class="card">
+<h2>Lecturer Portal</h2>
+<p>Welcome to UniTest. Your lecturer portal is ready for the next stage of setup.</p>
+<p class="notice">Assessment creation, course management and student marking will be connected here.</p>
 </div>
 </section>
-</section>
-</main>
 
+</main>
 <footer>UniTest University Examination System</footer>
 
 <script>
-const SUPABASE_URL = "https://pghnluwegxesrtkthdad.supabase.co";
-const SUPABASE_KEY = "sb_publishable__Y9XYkSwYRA3cy1LGPEAeQ_-X_zNvzh";
+const SUPABASE_URL="https://pghnluwegxesrtkthdad.supabase.co";
+const SUPABASE_KEY="sb_publishable__Y9XYkSwYRA3cy1LGPEAeQ_-X_zNvzh";
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
 
-let currentUser = null;
-let currentProfile = null;
-let universities = [];
+let currentUser=null;
+let currentProfile=null;
+let universities=[];
 
-const $ = id => document.getElementById(id);
-
-function showMessage(message,error=false){
-    $("message").textContent=message;
-    $("message").style.color=error?"#b42318":"#137333";
-}
-
-function showLoginMessage(message){
-    $("loginMessage").textContent=message;
+function msg(id,text,error=false){
+$(id).textContent=text;
+$(id).style.color=error?"#b42318":"#137333";
 }
 
 function normalizeRole(role){
-    return (role||"").toLowerCase().replace(/[_-]/g," ").trim();
+return (role||"").toLowerCase().replace(/[_-]/g," ").trim();
 }
 
 function makeTable(containerId,headings,rows){
-    const container=$(containerId);
-    container.replaceChildren();
+const container=$(containerId);
+container.replaceChildren();
+if(!rows.length){container.textContent="No records found.";return;}
+const table=document.createElement("table");
+const thead=document.createElement("thead");
+const hr=document.createElement("tr");
+headings.forEach(h=>{const th=document.createElement("th");th.textContent=h;hr.appendChild(th);});
+thead.appendChild(hr);table.appendChild(thead);
+const tbody=document.createElement("tbody");
+rows.forEach(row=>{
+const tr=document.createElement("tr");
+row.forEach(v=>{const td=document.createElement("td");td.textContent=v??"";tr.appendChild(td);});
+tbody.appendChild(tr);
+});
+table.appendChild(tbody);container.appendChild(table);
+}
 
-    if(!rows.length){
-        container.textContent="No records found.";
-        return;
-    }
-
-    const table=document.createElement("table");
-    const thead=document.createElement("thead");
-    const headerRow=document.createElement("tr");
-
-    headings.forEach(heading=>{
-        const th=document.createElement("th");
-        th.textContent=heading;
-        headerRow.appendChild(th);
-    });
-
-    thead.appendChild(headerRow);
-    table.appendChild(thead);
-
-    const tbody=document.createElement("tbody");
-
-    rows.forEach(row=>{
-        const tr=document.createElement("tr");
-        row.forEach(value=>{
-            const td=document.createElement("td");
-            td.textContent=value??"";
-            tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
-    });
-
-    table.appendChild(tbody);
-    container.appendChild(table);
+function hideAll(){
+["loginSection","dashboard","lecturerDashboard","inviteSection"].forEach(id=>$(id).classList.add("hidden"));
 }
 
 function showPage(page){
-    document.querySelectorAll("[id^='page-']").forEach(section=>{
-        section.classList.add("hidden");
-    });
-
-    $("page-"+page).classList.remove("hidden");
-
-    if(page==="universities")loadUniversities();
-    if(page==="lecturers")loadLecturers();
-    if(page==="students")loadStudents();
-    if(page==="assessments")loadAssessments();
-    if(page==="results")loadResults();
+document.querySelectorAll("[id^='page-']").forEach(s=>s.classList.add("hidden"));
+$("page-"+page).classList.remove("hidden");
+if(page==="universities")loadUniversities();
+if(page==="lecturers")loadLecturers();
+if(page==="students")loadStudents();
+if(page==="assessments")loadAssessments();
+if(page==="results")loadResults();
 }
 
-document.querySelectorAll("nav button").forEach(button=>{
-    button.addEventListener("click",()=>{
-        showPage(button.dataset.page);
-    });
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+async function showUserArea(){
+const {data,error}=await supabaseClient.from("user_profiles")
+.select("id,full_name,role,university_id")
+.eq("id",currentUser.id).single();
+
+if(error)throw error;
+currentProfile=data;
+const role=normalizeRole(data.role);
+
+hideAll();
+
+if(role==="super admin"){
+$("dashboard").classList.remove("hidden");
+$("welcome").textContent="Welcome, "+data.full_name;
+showPage("home");
+await refreshOverview();
+}else if(role==="lecturer"){
+$("lecturerDashboard").classList.remove("hidden");
+$("lecturerWelcome").textContent="Welcome, "+data.full_name;
+$("lecturerEmailDisplay").textContent="Email: "+(currentUser.email||"");
+}else{
+await supabaseClient.auth.signOut();
+currentUser=null;
+throw new Error("This account does not have an authorised UniTest role.");
+}
+}
+
+$("loginForm").addEventListener("submit",async e=>{
+e.preventDefault();
+msg("loginMessage","Signing in...");
+try{
+const {data,error}=await supabaseClient.auth.signInWithPassword({
+email:$("email").value.trim(),
+password:$("password").value
+});
+if(error)throw error;
+currentUser=data.user;
+await showUserArea();
+msg("loginMessage","");
+}catch(error){msg("loginMessage",error.message,true);}
 });
 
-async function login(email,password){
-    const {data,error}=await supabaseClient.auth.signInWithPassword({
-        email,password
-    });
-    if(error)throw error;
-    currentUser=data.user;
-    await loadProfile();
+$("inviteForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const password=$("newPassword").value;
+const confirmPassword=$("confirmPassword").value;
+if(password.length<8){msg("inviteMessage","Password must have at least 8 characters.",true);return;}
+if(password!==confirmPassword){msg("inviteMessage","The passwords do not match.",true);return;}
+
+$("acceptButton").disabled=true;
+msg("inviteMessage","Activating your lecturer account...");
+
+try{
+const {data,error}=await supabaseClient.auth.updateUser({password});
+if(error)throw error;
+if(!data.user)throw new Error("Password could not be saved. Please try the invitation again.");
+currentUser=data.user;
+msg("inviteMessage","Password created successfully. Opening your lecturer account...");
+await showUserArea();
+}catch(error){
+msg("inviteMessage","Could not activate account: "+error.message,true);
+$("acceptButton").disabled=false;
 }
-
-async function loadProfile(){
-    const {data,error}=await supabaseClient
-        .from("user_profiles")
-        .select("id,full_name,role,university_id")
-        .eq("id",currentUser.id)
-        .single();
-
-    if(error)throw error;
-    currentProfile=data;
-
-    if(normalizeRole(data.role)!=="super admin"){
-        await supabaseClient.auth.signOut();
-        throw new Error("This account is not a Super Admin account.");
-    }
-
-    $("loginSection").classList.add("hidden");
-    $("dashboard").classList.remove("hidden");
-    $("welcome").textContent="Welcome, "+data.full_name;
-
-    showPage("home");
-    await refreshOverview();
-}
-
-$("loginForm").addEventListener("submit",async event=>{
-    event.preventDefault();
-    showLoginMessage("Signing in...");
-    try{
-        await login($("email").value.trim(),$("password").value);
-        showLoginMessage("");
-    }catch(error){
-        showLoginMessage(error.message);
-    }
 });
 
-$("logoutBtn").addEventListener("click",async()=>{
-    await supabaseClient.auth.signOut();
-    currentUser=null;
-    currentProfile=null;
-    $("dashboard").classList.add("hidden");
-    $("loginSection").classList.remove("hidden");
-    showLoginMessage("You have signed out.");
-});
+async function checkInvitation(){
+const hash=window.location.hash||"";
+const isInvite=hash.includes("type=invite")||hash.includes("type=recovery");
 
-async function loadUniversities(){
-    const {data,error}=await supabaseClient
-        .from("universities")
-        .select("id,name,slug")
-        .order("name");
+if(!isInvite)return false;
 
-    if(error){
-        showMessage(error.message,true);
-        return;
-    }
+hideAll();
+$("inviteSection").classList.remove("hidden");
+msg("inviteMessage","Checking your invitation...");
 
-    universities=data||[];
-
-    makeTable("universitiesTable",
-        ["University","Code"],
-        universities.map(u=>[u.name,u.slug])
-    );
-
-    fillUniversitySelects();
-    $("universityCount").textContent=universities.length;
+try{
+let session=null;
+for(let i=0;i<10;i++){
+const {data,error}=await supabaseClient.auth.getSession();
+if(error)throw error;
+session=data.session;
+if(session)break;
+await new Promise(resolve=>setTimeout(resolve,500));
 }
-
-function fillUniversitySelects(){
-    ["lecturerUniversity","studentUniversity"].forEach(id=>{
-        const select=$(id);
-        const previous=select.value;
-        select.replaceChildren();
-
-        const first=document.createElement("option");
-        first.value="";
-        first.textContent="Select university";
-        select.appendChild(first);
-
-        universities.forEach(u=>{
-            const option=document.createElement("option");
-            option.value=u.id;
-            option.textContent=u.name;
-            select.appendChild(option);
-        });
-
-        select.value=previous;
-    });
+if(!session){
+msg("inviteMessage","The invitation session was not found. Please open the latest invitation email again in an Incognito Chrome window.",true);
+return true;
 }
-
-$("universityForm").addEventListener("submit",async event=>{
-    event.preventDefault();
-
-    const name=$("universityName").value.trim();
-    const slug=$("universitySlug").value.trim().toLowerCase()
-        .replace(/\s+/g,"-");
-
-    const {error}=await supabaseClient
-        .from("universities")
-        .insert({name,slug});
-
-    if(error){
-        showMessage(error.message,true);
-        return;
-    }
-
-    $("universityForm").reset();
-    showMessage("University registered successfully.");
-    await loadUniversities();
-    await refreshOverview();
-});
-
-async function loadLecturers(){
-    const {data,error}=await supabaseClient
-        .from("lecturers")
-        .select("id,full_name,email,university_id,is_active,auth_user_id")
-        .order("created_at",{ascending:false});
-
-    if(error){
-        showMessage(error.message,true);
-        return;
-    }
-
-    const container=$("lecturersTable");
-    container.replaceChildren();
-
-    if(!data||!data.length){
-        container.textContent="No lecturer records found.";
-        $("lecturerCount").textContent="0";
-        return;
-    }
-
-    const table=document.createElement("table");
-    const headings=["Name","Email","University","Status","Login / Invitation"];
-
-    const thead=document.createElement("thead");
-    const headerRow=document.createElement("tr");
-
-    headings.forEach(heading=>{
-        const th=document.createElement("th");
-        th.textContent=heading;
-        headerRow.appendChild(th);
-    });
-
-    thead.appendChild(headerRow);
-    table.appendChild(thead);
-
-    const tbody=document.createElement("tbody");
-
-    data.forEach(lecturer=>{
-        const tr=document.createElement("tr");
-
-        const values=[
-            lecturer.full_name,
-            lecturer.email,
-            universities.find(u=>u.id===lecturer.university_id)?.name||"Unknown",
-            lecturer.is_active===false?"Inactive":"Active"
-        ];
-
-        values.forEach(value=>{
-            const td=document.createElement("td");
-            td.textContent=value??"";
-            tr.appendChild(td);
-        });
-
-        const actionCell=document.createElement("td");
-
-        if(lecturer.auth_user_id){
-            actionCell.textContent="Account linked";
-        }else if(lecturer.is_active===false){
-            actionCell.textContent="Inactive";
-        }else{
-            const button=document.createElement("button");
-            button.textContent="Invite Lecturer";
-            button.className="invite";
-            button.type="button";
-            button.addEventListener("click",()=>inviteLecturer(lecturer,button));
-            actionCell.appendChild(button);
-        }
-
-        tr.appendChild(actionCell);
-        tbody.appendChild(tr);
-    });
-
-    table.appendChild(tbody);
-    container.appendChild(table);
-
-    $("lecturerCount").textContent=data.length;
+currentUser=session.user;
+msg("inviteMessage","Invitation verified. Please create your password.");
+}catch(error){
+msg("inviteMessage",error.message,true);
 }
-
-async function inviteLecturer(lecturer,button){
-    if(!confirm(
-        "Send a lecturer login invitation to "+lecturer.email+"?"
-    ))return;
-
-    button.disabled=true;
-    button.textContent="Sending...";
-
-    showMessage("Sending invitation to "+lecturer.email+"...");
-
-    try{
-        const {data,error}=await supabaseClient.functions.invoke(
-            "invite-lecturer",
-            {
-                body:{lecturer_id:lecturer.id}
-            }
-        );
-
-        if(error){
-            let detail=error.message;
-            try{
-                const response=error.context;
-                if(response&&typeof response.json==="function"){
-                    const body=await response.json();
-                    if(body.error)detail=body.error;
-                }
-            }catch(_e){}
-            throw new Error(detail);
-        }
-
-        if(data&&data.error){
-            throw new Error(data.error);
-        }
-
-        showMessage(
-            "Invitation sent successfully to "+lecturer.email+". Check the email inbox."
-        );
-
-        await loadLecturers();
-
-    }catch(error){
-        showMessage("Invitation failed: "+error.message,true);
-        button.disabled=false;
-        button.textContent="Invite Lecturer";
-    }
-}
-
-$("lecturerForm").addEventListener("submit",async event=>{
-    event.preventDefault();
-
-    const record={
-        full_name:$("lecturerName").value.trim(),
-        email:$("lecturerEmail").value.trim(),
-        university_id:$("lecturerUniversity").value,
-        is_active:true
-    };
-
-    const {error}=await supabaseClient
-        .from("lecturers")
-        .insert(record);
-
-    if(error){
-        showMessage(error.message,true);
-        return;
-    }
-
-    $("lecturerForm").reset();
-    showMessage("Lecturer record registered successfully.");
-    await loadLecturers();
-    await refreshOverview();
-});
-
-async function loadStudents(){
-    const {data,error}=await supabaseClient
-        .from("students")
-        .select("id,full_name,admission_number,email,university_id")
-        .order("created_at",{ascending:false});
-
-    if(error){
-        showMessage(error.message,true);
-        return;
-    }
-
-    makeTable("studentsTable",
-        ["Name","Admission number","Email","University"],
-        (data||[]).map(s=>[
-            s.full_name,
-            s.admission_number,
-            s.email||"",
-            universities.find(u=>u.id===s.university_id)?.name||"Unknown"
-        ])
-    );
-
-    $("studentCount").textContent=(data||[]).length;
-}
-
-$("studentForm").addEventListener("submit",async event=>{
-    event.preventDefault();
-
-    const record={
-        full_name:$("studentName").value.trim(),
-        admission_number:$("admissionNumber").value.trim(),
-        email:$("studentEmail").value.trim()||null,
-        university_id:$("studentUniversity").value
-    };
-
-    const {error}=await supabaseClient
-        .from("students")
-        .insert(record);
-
-    if(error){
-        showMessage(error.message,true);
-        return;
-    }
-
-    $("studentForm").reset();
-    showMessage("Student record registered successfully.");
-    await loadStudents();
-    await refreshOverview();
-});
-
-async function loadAssessments(){
-    const {data,error}=await supabaseClient
-        .from("assessments")
-        .select("title,assessment_type,total_marks,duration_minutes,start_time");
-
-    if(error){
-        showMessage(error.message,true);
-        return;
-    }
-
-    makeTable("assessmentsTable",
-        ["Title","Type","Total marks","Duration (minutes)","Start time"],
-        (data||[]).map(a=>[
-            a.title,
-            a.assessment_type,
-            a.total_marks,
-            a.duration_minutes,
-            a.start_time?new Date(a.start_time).toLocaleString():"Not scheduled"
-        ])
-    );
-
-    $("assessmentCount").textContent=(data||[]).length;
-}
-
-async function loadResults(){
-    const {data,error}=await supabaseClient
-        .from("results")
-        .select("attempt_id,total_marks,marks_obtained,grade,released,created_at")
-        .order("created_at",{ascending:false});
-
-    if(error){
-        showMessage(error.message,true);
-        return;
-    }
-
-    makeTable("resultsTable",
-        ["Attempt ID","Total marks","Marks obtained","Grade","Released"],
-        (data||[]).map(r=>[
-            r.attempt_id,
-            r.total_marks,
-            r.marks_obtained,
-            r.grade||"Not graded",
-            r.released?"Yes":"No"
-        ])
-    );
-}
-
-async function refreshOverview(){
-    await loadUniversities();
-    await loadLecturers();
-    await loadStudents();
-    await loadAssessments();
+return true;
 }
 
 async function restoreSession(){
-    const {data,error}=await supabaseClient.auth.getSession();
+if(await checkInvitation())return;
+const {data,error}=await supabaseClient.auth.getSession();
+if(error||!data.session)return;
+currentUser=data.session.user;
+try{await showUserArea();}
+catch(error){hideAll();$("loginSection").classList.remove("hidden");msg("loginMessage",error.message,true);}
+}
 
-    if(error||!data.session)return;
+$("logoutBtn").addEventListener("click",logout);
+$("lecturerLogout").addEventListener("click",logout);
 
-    currentUser=data.session.user;
+async function logout(){
+await supabaseClient.auth.signOut();
+currentUser=null;currentProfile=null;
+hideAll();
+$("loginSection").classList.remove("hidden");
+msg("loginMessage","You have signed out.");
+}
 
-    try{
-        await loadProfile();
-    }catch(error){
-        $("dashboard").classList.add("hidden");
-        $("loginSection").classList.remove("hidden");
-        showLoginMessage(error.message);
-    }
+function showMessage(t,error=false){msg("message",t,error);}
+
+async function loadUniversities(){
+const {data,error}=await supabaseClient.from("universities").select("id,name,slug").order("name");
+if(error){showMessage(error.message,true);return;}
+universities=data||[];
+makeTable("universitiesTable",["University","Code"],universities.map(u=>[u.name,u.slug]));
+fillUniversitySelects();
+$("universityCount").textContent=universities.length;
+}
+
+function fillUniversitySelects(){
+["lecturerUniversity","studentUniversity"].forEach(id=>{
+const s=$(id),old=s.value;s.replaceChildren();
+const first=document.createElement("option");first.value="";first.textContent="Select university";s.appendChild(first);
+universities.forEach(u=>{const o=document.createElement("option");o.value=u.id;o.textContent=u.name;s.appendChild(o);});
+s.value=old;
+});
+}
+
+$("universityForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const name=$("universityName").value.trim();
+const slug=$("universitySlug").value.trim().toLowerCase().replace(/\s+/g,"-");
+const {error}=await supabaseClient.from("universities").insert({name,slug});
+if(error){showMessage(error.message,true);return;}
+$("universityForm").reset();showMessage("University registered successfully.");
+await loadUniversities();await refreshOverview();
+});
+
+async function loadLecturers(){
+const {data,error}=await supabaseClient.from("lecturers")
+.select("id,full_name,email,university_id,is_active,auth_user_id")
+.order("created_at",{ascending:false});
+if(error){showMessage(error.message,true);return;}
+const rows=data||[];
+const container=$("lecturersTable");container.replaceChildren();
+if(!rows.length){container.textContent="No lecturer records found.";return;}
+const table=document.createElement("table");
+const head=document.createElement("tr");
+["Name","Email","University","Status","Login / Invitation"].forEach(x=>{const th=document.createElement("th");th.textContent=x;head.appendChild(th);});
+const thead=document.createElement("thead");thead.appendChild(head);table.appendChild(thead);
+const tbody=document.createElement("tbody");
+rows.forEach(l=>{
+const tr=document.createElement("tr");
+[l.full_name,l.email,universities.find(u=>u.id===l.university_id)?.name||"Unknown",l.is_active===false?"Inactive":"Active"].forEach(v=>{const td=document.createElement("td");td.textContent=v||"";tr.appendChild(td);});
+const td=document.createElement("td");
+if(l.auth_user_id){td.textContent="Account linked";}
+else if(l.is_active===false){td.textContent="Inactive";}
+else{const b=document.createElement("button");b.textContent="Invite Lecturer";b.className="invite";b.addEventListener("click",()=>inviteLecturer(l,b));td.appendChild(b);}
+tr.appendChild(td);tbody.appendChild(tr);
+});
+table.appendChild(tbody);container.appendChild(table);
+$("lecturerCount").textContent=rows.length;
+}
+
+async function inviteLecturer(lecturer,button){
+if(!confirm("Send an invitation to "+lecturer.email+"?"))return;
+button.disabled=true;button.textContent="Sending...";
+showMessage("Sending invitation...");
+try{
+const {data,error}=await supabaseClient.functions.invoke("invite-lecturer",{body:{lecturer_id:lecturer.id}});
+if(error)throw error;
+if(data&&data.error)throw new Error(data.error);
+showMessage("Invitation sent to "+lecturer.email+".");
+await loadLecturers();
+}catch(error){showMessage("Invitation failed: "+error.message,true);button.disabled=false;button.textContent="Invite Lecturer";}
+}
+
+$("lecturerForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const record={full_name:$("lecturerName").value.trim(),email:$("lecturerEmail").value.trim(),university_id:$("lecturerUniversity").value,is_active:true};
+const {error}=await supabaseClient.from("lecturers").insert(record);
+if(error){showMessage(error.message,true);return;}
+$("lecturerForm").reset();showMessage("Lecturer registered successfully.");
+await loadLecturers();await refreshOverview();
+});
+
+async function loadStudents(){
+const {data,error}=await supabaseClient.from("students")
+.select("full_name,admission_number,email,university_id").order("created_at",{ascending:false});
+if(error){showMessage(error.message,true);return;}
+makeTable("studentsTable",["Name","Admission number","Email","University"],(data||[]).map(s=>[s.full_name,s.admission_number,s.email||"",universities.find(u=>u.id===s.university_id)?.name||"Unknown"]));
+$("studentCount").textContent=(data||[]).length;
+}
+
+$("studentForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const record={full_name:$("studentName").value.trim(),admission_number:$("admissionNumber").value.trim(),email:$("studentEmail").value.trim()||null,university_id:$("studentUniversity").value};
+const {error}=await supabaseClient.from("students").insert(record);
+if(error){showMessage(error.message,true);return;}
+$("studentForm").reset();showMessage("Student registered successfully.");
+await loadStudents();await refreshOverview();
+});
+
+async function loadAssessments(){
+const {data,error}=await supabaseClient.from("assessments").select("title,assessment_type,total_marks,duration_minutes,start_time");
+if(error){showMessage(error.message,true);return;}
+makeTable("assessmentsTable",["Title","Type","Total marks","Duration","Start time"],(data||[]).map(a=>[a.title,a.assessment_type,a.total_marks,a.duration_minutes,a.start_time?new Date(a.start_time).toLocaleString():"Not scheduled"]));
+$("assessmentCount").textContent=(data||[]).length;
+}
+
+async function loadResults(){
+const {data,error}=await supabaseClient.from("results").select("attempt_id,total_marks,marks_obtained,grade,released").order("created_at",{ascending:false});
+if(error){showMessage(error.message,true);return;}
+makeTable("resultsTable",["Attempt ID","Total marks","Marks obtained","Grade","Released"],(data||[]).map(r=>[r.attempt_id,r.total_marks,r.marks_obtained,r.grade||"Not graded",r.released?"Yes":"No"]));
+}
+
+async function refreshOverview(){
+await loadUniversities();
+await loadLecturers();
+await loadStudents();
+await loadAssessments();
 }
 
 restoreSession();
